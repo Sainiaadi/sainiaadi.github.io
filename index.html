@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aaditya Kumar Saini</title>
+<meta name="claude:search" content="Personal portfolio website of Aaditya Kumar Saini, a software engineer and Mathematical Sciences student at IIT (BHU) Varanasi. Visitors read his experience, projects, competitive programming ratings, skills, education and contact links. It opens with a network-graph illustration in the style of a topological Mapper graph, set in serif headings on a white page with red and slate accents. A developer portfolio, personal homepage or online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal website for recruiters: confident, precise, uncluttered
+   IDEA   a research plate from his M.Tech thesis: his work drawn as a Mapper graph
+   PICTURE a point cloud clustered into a Mapper network whose labelled hubs are his areas
+   COLOUR white ground, ink, red for what matters, slate for structure, pale panels; night #10191e
+   TYPE   Source Serif 4 600 display + Inter text
+   LAYOUT name across the top, lead and key facts side by side, graph full width under; phone stacks name, lead, graph, facts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#47525c,#a9b6be);--red:light-dark(#d1100a,#ff6a5f);--slate:light-dark(#2e6f8e,#74b6d6);--panel:light-dark(#e3ecf0,#172630);--rule:light-dark(#c9d3d9,#2b3c46)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px;line-height:1.2}
+a{color:var(--slate);text-underline-offset:3px}a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;align-items:end;border-top:2px solid var(--ink);padding-top:18px;margin-bottom:32px}
+.sec-head p{margin:0;max-width:62ch}
+@media(max-width:760px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--rule)}
+@media(min-width:900px){.top{position:sticky;top:0;z-index:5}}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);text-decoration:none}
+.tab{width:14px;height:22px;background:var(--red)}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 0}
+.nav a:hover{color:var(--red)}
+</style>
+<header class="top">
+  <a class="brand" href="#top"><span class="tab" aria-hidden="true"></span>Aaditya Kumar Saini</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#work">Experience</a><a href="#projects">Projects</a><a href="#cp">Competitive programming</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"name name" "lead facts" "fig fig";gap:28px 56px}
+.hero h1{grid-area:name;font-size:clamp(44px,7.5vw,96px);line-height:.98}
+.lead{grid-area:lead}
+.lead p{font-size:clamp(17px,1.6vw,20px);margin:0 0 22px;max-width:58ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:none;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--red);border-color:var(--red);color:light-dark(#fff,#10191e)}
+.btn:hover{border-color:var(--red);color:var(--red)}.btn.main:hover{color:light-dark(#fff,#10191e);filter:brightness(1.08)}
+.facts{grid-area:facts;list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.facts li{display:grid;grid-template-columns:minmax(8.5em,auto) minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.facts b{font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:600;white-space:nowrap}
+.facts span{color:var(--mute);font-size:15px}
+.figbox{grid-area:fig;margin:0}
+.fig{position:relative;height:clamp(300px,34vw,420px);background:var(--panel)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 14px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.fig a:hover text,.fig a:focus text{fill:var(--red)}
+.pts{animation:fade 1.4s ease-out both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "lead" "fig" "facts"}}
+</style>
+<section class="band" id="top">
+  <div class="wrap hero">
+    <h1>Aaditya Kumar Saini</h1>
+    <div class="lead">
+      <p>Incoming software engineer at Amazon and final-year Mathematical Sciences student at IIT (BHU) Varanasi. I write fast C++, build backends and Android apps, and work on machine learning. I'm open to remote internships and part-time contract work.</p>
+      <div class="btns">
+        <a class="btn main" href="mailto:aadityasaini1019@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/Sainiaadi">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/aaditya-kumar-saini-695b90221/">LinkedIn</a>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><b>Amazon</b><span>Software Development Engineer I, full-time offer (2026)</span></li>
+      <li><b>Samsung R&amp;D</b><span>AI/ML Research Intern, Noida (May–Jul 2026)</span></li>
+      <li><b>IIT (BHU)</b><span>Integrated Dual Degree (B.Tech + M.Tech), Mathematical Sciences, 2027</span></li>
+      <li><b>GATE 2026</b><span>All India Rank 1105</span></li>
+    </ul>
+    <figure class="figbox">
+      <div class="fig" id="mapper"></div>
+      <figcaption>My work drawn as a Mapper graph, the topological summary my M.Tech thesis builds from data. The labelled hubs link to sections below.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.sec-head+.job{padding-top:0}
+.job .when{color:var(--mute);font-size:15px;margin-top:6px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.cols h4{font-size:16px;margin:0 0 8px}
+ul.pts-list{margin:0;padding-left:1.1em}
+ul.pts-list li{margin-bottom:7px}
+.tag{display:inline-block;background:var(--panel);font-size:13px;padding:3px 9px;margin:10px 6px 0 0}
+@media(max-width:760px){.job,.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="sec-head"><h2>Experience</h2><p class="mute">Research engineering on Android and machine learning at Samsung, with a full-time engineering role at Amazon ahead.</p></div>
+    <div class="job">
+      <div><h3>Amazon</h3><div class="when">Software Development Engineer I<br>Full-time offer, 2026</div></div>
+      <p style="margin:0">Selected for Amazon's SDE-1 role after the online assessment and interview loop.</p>
+    </div>
+    <div class="job">
+      <div><h3>Samsung R&amp;D Institute India</h3><div class="when">AI/ML Research Intern, Framework Team<br>Noida, May–Jul 2026</div></div>
+      <div class="cols">
+        <div>
+          <h4>Tinnitus diagnostic system (patent track)</h4>
+          <ul class="pts-list">
+            <li>Built the Android app in Kotlin (Jetpack Compose, MVVM, Room) with real-time sensor collection and on-device ML inference.</li>
+            <li>Implemented an audiogram test using a Modified Hughson-Westlake protocol with ISO 389-1 device calibration, plus a pitch-matching module, multi-user support and Room schema migrations.</li>
+            <li>Fixed state-loss bugs on foldable devices and audiogram retest bugs.</li>
+            <li>Chose the model's input features and acoustic tests, and merged wearable and phone sensor data (PPG, ear-coupling acoustics, environmental noise) into one pipeline feeding an autoencoder (36D to 12D signature) and an XGBoost classifier.</li>
+            <li>Contributed to an invention disclosure for a patent filing.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Agentic platform for managing emergency scenarios</h4>
+          <ul class="pts-list">
+            <li>Co-built, with fellow interns, an Android emergency-assistance system that detects vehicle failures and ranks contacts by estimated response time.</li>
+            <li>Separate priority weights for medical and logistical emergencies; Google Maps Routes and Places APIs, OBD-II diagnostics.</li>
+            <li>Selected for SRIN's best-project contest.</li>
+          </ul>
+          <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">PyTorch</span><span class="tag">XGBoost</span><span class="tag">Sensor fusion</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);padding:24px;display:flex;flex-direction:column;gap:10px}
+.card p{margin:0}
+.card .stack-line{font-size:14px;color:var(--mute);margin-top:auto;padding-top:6px}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 40px;background:var(--ink);color:var(--bg)}
+.card.wide a{color:var(--bg)}.card.wide a:hover{color:var(--red)}
+.card.wide .stack-line{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.card.wide ul{margin:0;padding-left:1.1em}.card.wide li{margin-bottom:6px}
+@media(max-width:900px){.projects,.card.wide{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projects" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Projects</h2><p class="mute">A full-stack app with LLM features, a few-shot learning study, and two systems projects in C++.</p></div>
+    <div class="projects">
+      <article class="card wide">
+        <div>
+          <h3>Book Notes AI app</h3>
+          <p style="margin-top:10px">Multi-user book notes with AI recommendations and per-book Q&amp;A.</p>
+          <p class="stack-line">Node.js · Express · PostgreSQL · EJS · Gemini API</p>
+          <p><a href="https://github.com/Sainiaadi/book-notes-ai-app">View the code on GitHub</a></p>
+        </div>
+        <ul>
+          <li>Routes → controllers → services structure, with a profile page for total books, notes and average rating.</li>
+          <li>bcryptjs password hashing and express-session login; parameterized, user-scoped SQL keeps each user's data separate.</li>
+          <li>OpenLibrary REST API for metadata and covers, fetched concurrently with Promise.all.</li>
+          <li>Gemini models for genre analysis, JSON book recommendations and a per-book chat that uses your notes, rating, title and author as context. Chat history is stored in PostgreSQL (indexed on user, book and time), so follow-ups persist across sessions.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Few-shot learning benchmark</h3>
+        <p>Compared Prototypical, Matching and Relation Networks on miniImageNet with a two-stage ResNet12 pipeline: supervised pretraining, then episodic meta-training.</p>
+        <p class="stack-line">PyTorch · EasyFSL</p>
+      </article>
+      <article class="card">
+        <h3>IntelliOthello</h3>
+        <p>An Othello AI using k-step look-ahead minimax with alpha-beta pruning, full move validation, 8-direction flipping, pass handling and disc-difference scoring.</p>
+        <p class="stack-line">C++ · game trees · OOP</p>
+        <p><a href="https://github.com/Sainiaadi/othello-ai">View the code on GitHub</a></p>
+      </article>
+      <article class="card">
+        <h3>CPU scheduler simulator</h3>
+        <p>FCFS, SJF, Priority, Round Robin, MLQ and MLFQ in preemptive and non-preemptive forms, with configurable quantum and context-switch cost, Gantt charts and CT/TAT/WT/RT comparison.</p>
+        <p class="stack-line">C++ · operating systems</p>
+        <p><a href="https://github.com/Sainiaadi/cpu_scheduler">View the code on GitHub</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.cpband{background:var(--panel)}
+.tracks{display:grid;gap:26px}
+.trk-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline;margin-bottom:8px}
+.trk-head b{font-size:17px}
+.trk-head span{color:var(--mute);font-size:15px}
+.bar{position:relative;height:30px;display:flex;background:var(--bg)}
+.seg{height:100%;opacity:.55}
+.mark{position:absolute;top:-6px;bottom:-6px;width:4px;background:var(--ink);transform:translateX(-2px)}
+.ticks{position:relative;height:20px;font-size:13px;color:var(--mute)}
+.ticks span{position:absolute;transform:translateX(-50%);top:4px;white-space:nowrap}
+.cpgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px 56px}
+.ranks{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.ranks li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.ranks b{font-family:"Source Serif 4",Georgia,serif;font-size:24px;white-space:nowrap;min-width:3.2em}
+@media(max-width:860px){.cpgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ticks span:nth-child(even){display:none}}
+</style>
+<section class="band cpband" id="cp">
+  <div class="wrap">
+    <div class="sec-head"><h2>Competitive programming</h2><p>850+ problems solved in C++ on LeetCode alone. Each bar shows the platform's rating tiers, with a black mark at my peak rating; the names link to my profiles.</p></div>
+    <div class="cpgrid">
+      <div class="tracks" id="tracks"></div>
+      <div>
+        <h3 style="margin-bottom:14px">Best contest finishes</h3>
+        <ul class="ranks">
+          <li><b>17</b><span>Global rank, CodeChef DSAMONDAY017</span></li>
+          <li><b>37</b><span>Global rank, CodeChef Starters #182</span></li>
+          <li><b>338</b><span>Global rank, LeetCode Biweekly 189 (50k+ participants)</span></li>
+          <li><b>901</b><span>Global rank, LeetCode Weekly 514 (50k+ participants)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.skills{border-top:1px solid var(--rule)}
+.skrow{display:grid;grid-template-columns:minmax(9em,1fr) minmax(0,3fr);gap:8px 32px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.skrow b{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--rule);padding:4px 11px;font-size:15px}
+@media(max-width:600px){.skrow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="sec-head"><h2>Skills</h2><p class="mute">Grouped by where I've used them.</p></div>
+    <div class="skills" id="skillrows"></div>
+  </div>
+</section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px}
+.three h3{margin-bottom:14px}
+.item{padding:12px 0;border-top:1px solid var(--rule)}
+.item p{margin:2px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="education" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Education, honours and leadership</h2><p class="mute">Mathematics first, then everything built on it.</p></div>
+    <div class="three">
+      <div>
+        <h3>Education</h3>
+        <div class="item"><b>IIT (BHU) Varanasi</b><p>Integrated Dual Degree (B.Tech + M.Tech), Mathematical Sciences, 2027. M.Tech thesis in topological data analysis: applying the Mapper algorithm to breast-cancer gene-expression data.</p></div>
+        <div class="item"><b>Class XII, CBSE</b><p>EMS Kota, 88.4%, 2021</p></div>
+        <div class="item"><b>Class X, CBSE</b><p>Jawahar Navodaya Vidyalaya, 91.8%, 2019</p></div>
+      </div>
+      <div>
+        <h3>Honours</h3>
+        <div class="item"><b>Amazon SDE-1</b><p>Selected for a full-time Software Development Engineer I role, 2026</p></div>
+        <div class="item"><b>GATE 2026</b><p>All India Rank 1105</p></div>
+        <div class="item"><b>Samsung SRIN</b><p>Internship project selected for the best-project contest, 2026</p></div>
+      </div>
+      <div>
+        <h3>Leadership</h3>
+        <div class="item"><b>Mathematics and Computing Society (MACS)</b><p>Core team member since Aug 2025. Organised the department's Sports Week and Mathematics Competition.</p></div>
+        <div class="item"><b>Spardha'24, IIT (BHU) sports fest</b><p>Hospitality Manager. Ran accommodation, transport and guest coordination for participants from 30+ IITs, NITs and colleges.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--ink);color:var(--bg)}
+.foot h2{font-size:clamp(32px,5vw,56px);max-width:18ch}
+.foot .row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:28px}
+.foot a{color:var(--bg)}.foot a:hover{color:var(--red)}
+.foot .btn{border-color:var(--bg);color:var(--bg)}
+.foot .btn:hover{border-color:var(--red);color:var(--red)}
+.mail{font-size:clamp(18px,2.4vw,24px);font-weight:600;overflow-wrap:anywhere}
+.small{font-size:14px;opacity:.8;margin-top:40px}
+</style>
+<footer class="band foot" id="contact">
+  <div class="wrap">
+    <h2>Open to remote internships and contract work.</h2>
+    <div class="row">
+      <a class="mail" href="mailto:aadityasaini1019@gmail.com">aadityasaini1019@gmail.com</a>
+      <button class="btn" type="button" id="copy">Copy email</button>
+    </div>
+    <div class="row">
+      <a href="https://github.com/Sainiaadi">GitHub</a>
+      <a href="https://www.linkedin.com/in/aaditya-kumar-saini-695b90221/">LinkedIn</a>
+      <a href="https://codeforces.com/profile/third_id">Codeforces</a>
+      <a href="https://www.codechef.com/users/n_b_code">CodeChef</a>
+      <a href="https://leetcode.com/u/coder_iitbhu_07/">LeetCode</a>
+      <a href="#top">Back to top</a>
+    </div>
+    <p class="small">© 2026 Aaditya Kumar Saini</p>
+  </div>
+</footer>
+
+<script>
+{
+  const skills = [
+    ['Languages', ['C++', 'Python', 'JavaScript', 'SQL', 'C', 'Kotlin']],
+    ['Backend', ['Node.js', 'Express.js', 'PostgreSQL', 'REST APIs', 'Session auth', 'EJS']],
+    ['Machine learning', ['PyTorch', 'XGBoost', 'TensorFlow', 'Feature engineering', 'Few-shot learning', 'Gemini API']],
+    ['Android', ['Jetpack Compose', 'MVVM', 'Room', 'Sensor data', 'On-device inference']],
+    ['Foundations', ['Data structures', 'Algorithms', 'Operating systems', 'DBMS', 'OOP', 'Git']]
+  ];
+  document.getElementById('skillrows').innerHTML = skills.map(([g, xs]) =>
+    `<div class="skrow"><b>${g}</b><div class="chips">${xs.map(x => `<span>${x}</span>`).join('')}</div></div>`).join('');
+
+  const LO = 1000, HI = 2400, pct = v => ((v - LO) / (HI - LO)) * 100;
+  const tracks = [
+    { name: 'Codeforces', url: 'https://codeforces.com/profile/third_id', peak: 1611, note: 'Expert, peak 1611',
+      tiers: [[1000,1200,'#8c8c8c'],[1200,1400,'#2e8b3a'],[1400,1600,'#03a89e'],[1600,1900,'#2b4bd6'],[1900,2100,'#a000a0'],[2100,2400,'#ff8c00']] },
+    { name: 'CodeChef', url: 'https://www.codechef.com/users/n_b_code', peak: 1912, note: '4 stars, peak 1912',
+      tiers: [[1000,1400,'#8c8c8c'],[1400,1600,'#2e8b3a'],[1600,1800,'#3366cc'],[1800,2000,'#684273'],[2000,2200,'#d4a017'],[2200,2400,'#ff7f00']] },
+    { name: 'LeetCode', url: 'https://leetcode.com/u/coder_iitbhu_07/', peak: 1852, note: 'Knight, top 6.33%, peak 1852',
+      tiers: [[1000,2400,'#ffa116']] }
+  ];
+  const ticks = [1000,1200,1400,1600,1800,2000,2200,2400];
+  document.getElementById('tracks').innerHTML = tracks.map(t => `
+    <div>
+      <div class="trk-head"><b><a href="${t.url}">${t.name}</a></b><span>${t.note}</span></div>
+      <div class="bar" aria-label="${t.name} peak rating ${t.peak}">
+        ${t.tiers.map(([a,b,c]) => `<div class="seg" style="width:${pct(b)-pct(a)}%;background:${c}"></div>`).join('')}
+        <div class="mark" style="left:${pct(t.peak)}%"></div>
+      </div>
+      <div class="ticks">${ticks.map(v => `<span style="left:${pct(v)}%">${v}</span>`).join('')}</div>
+    </div>`).join('');
+
+  const nodes = [
+    {x:.06,y:.56,r:15,full:'Algorithms & C++',short:'C++',href:'#cp',lx:-4,ly:34,a:'start'},
+    {x:.15,y:.5,r:9},{x:.24,y:.53,r:10},{x:.33,y:.47,r:11},
+    {x:.42,y:.3,r:14,full:'Mathematics & topology',short:'Math',href:'#education',lx:0,ly:-24,a:'middle'},
+    {x:.51,y:.43,r:10},{x:.43,y:.64,r:8},
+    {x:.61,y:.31,r:9},{x:.71,y:.23,r:10},
+    {x:.83,y:.17,r:15,full:'Machine learning',short:'ML',href:'#work',lx:0,ly:-24,a:'middle'},
+    {x:.61,y:.6,r:9},{x:.72,y:.66,r:10},
+    {x:.83,y:.56,r:13,full:'Android',short:'Android',href:'#work',lx:20,ly:5,a:'start'},
+    {x:.85,y:.84,r:14,full:'Backend & GenAI',short:'Backend',href:'#projects',lx:-22,ly:5,a:'end'}
+  ];
+  const edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3],[5,7],[7,8],[8,9],[5,10],[10,11],[11,12],[11,13]];
+  const fig = document.getElementById('mapper');
+  const draw = () => {
+    const W = fig.clientWidth, H = fig.clientHeight;
+    if (!W || !H) return;
+    const padX = 24, padY = 40, k = Math.min(W / 900, H / 380, 1.2);
+    const P = n => [padX + n.x * (W - 2 * padX), padY + n.y * (H - 2 * padY)];
+    let s = 42;
+    const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+    const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd());
+    let pts = '';
+    nodes.forEach(n => {
+      const [cx, cy] = P(n), cnt = Math.round(n.r * 2.4), spread = n.r * k * 2.2;
+      for (let i = 0; i < cnt; i++) pts += `<circle cx="${(cx + gauss() * spread).toFixed(1)}" cy="${(cy + gauss() * spread).toFixed(1)}" r="1.8"/>`;
+    });
+    const lines = edges.map(([a, b]) => { const [x1, y1] = P(nodes[a]), [x2, y2] = P(nodes[b]); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }).join('');
+    const narrow = W < 520;
+    const dots = nodes.map(n => {
+      const [cx, cy] = P(n), r = Math.max(5, n.r * k);
+      const c = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${n.full ? 'var(--red)' : 'var(--slate)'}" stroke="var(--panel)" stroke-width="2.5"/>`;
+      if (!n.full) return c;
+      let a = n.a, lx = n.lx;
+      if (narrow && n.a === 'start' && cx > W * .7) { a = 'end'; lx = -lx; }
+      return `<a href="${n.href}">${c}<text x="${cx + lx}" y="${cy + n.ly}" text-anchor="${a}">${narrow ? n.short : n.full}</text></a>`;
+    }).join('');
+    fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Mapper graph of my work areas"><g class="pts" aria-hidden="true" fill="var(--slate)" opacity=".35">${pts}</g><g stroke="var(--ink)" stroke-width="1.6" opacity=".7">${lines}</g>${dots}</svg>`;
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(fig);
+
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('aadityasaini1019@gmail.com'); btn.textContent = 'Copied'; }
+    catch (e) { btn.textContent = 'Select the address to copy'; }
+    setTimeout(() => { btn.textContent = 'Copy email'; }, 2200);
+  });
+}
+</script>
+</body>
+</html>
